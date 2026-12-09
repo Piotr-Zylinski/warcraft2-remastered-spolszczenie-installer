@@ -15,9 +15,9 @@ Source script for the automated installer of the Polish localization (`Spolszcze
 
 ## Download
 - Nexus Mods: https://www.nexusmods.com/warcraft2/mods/11
-- The installer (`Warcraft_II_Remastered_Spolszczenie_v1.0.exe` in a ZIP) is built from the script in this repository; release **v1.0** marks the source of version 1.0.
+- GitHub release **v1.0**: installer ZIP, manual ZIP, Lite ZIP and `SHA256SUMS.txt` with checksums.
 - Full version (about 297 MB): text and fonts, map descriptions, Polish campaign graphics and intro movies with Polish subtitles. The size comes from the remaster's high-resolution PNG graphics (about 182 MB) and 4K intro movies (about 112 MB).
-- A separate **Lite** archive (about 0.5 MB, Nexus Mods only) contains text and fonts only, without the graphics, subtitled movies, map descriptions and installer.
+- A separate **Lite** archive (about 0.5 MB) contains text and fonts only, without the graphics, subtitled movies, map descriptions and installer.
 
 ## How to build the executable
 1. Download and install [Inno Setup 7.1.1](https://jrsoftware.org) (or newer).
@@ -42,9 +42,9 @@ Skrypt źródłowy automatycznego instalatora polskiej wersji językowej (`Spols
 
 ## Pobieranie
 - Nexus Mods: https://www.nexusmods.com/warcraft2/mods/11
-- Instalator (`Warcraft_II_Remastered_Spolszczenie_v1.0.exe` w archiwum ZIP) jest budowany ze skryptu z tego repozytorium; wydanie **v1.0** oznacza źródła wersji 1.0.
+- Wydanie **v1.0** na GitHubie: ZIP z instalatorem, paczka manualna, wersja Lite oraz `SHA256SUMS.txt` z sumami kontrolnymi.
 - Wersja pełna (ok. 297 MB): teksty i czcionki, opisy map, polskie grafiki kampanii oraz filmy intro z polskimi napisami. Rozmiar wynika z grafik PNG w wysokiej rozdzielczości (ok. 182 MB) i filmów intro w 4K (ok. 112 MB).
-- Osobna wersja **Lite** (ok. 0,5 MB, tylko na Nexus Mods) zawiera wyłącznie teksty i czcionki, bez grafik, filmów z napisami, opisów map i instalatora.
+- Osobna wersja **Lite** (ok. 0,5 MB) zawiera wyłącznie teksty i czcionki, bez grafik, filmów z napisami, opisów map i instalatora.
 
 ## Jak skompilować plik wykonywalny (.exe)
 1. Pobierz i zainstaluj program [Inno Setup 7.1.1](https://jrsoftware.org) (lub nowszy).
