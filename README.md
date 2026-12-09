@@ -13,6 +13,12 @@ Source script for the automated installer of the Polish localization (`Spolszcze
 4. Copies the Polish files into the `Data` and `Maps` folders.
 5. Creates an uninstaller shortcut (`Usunięcie spolszczenia` / *Remove Polish Translation*) in the main game folder and an entry in *Add or remove programs*. Uninstalling restores the original `.bak` files.
 
+## Download
+- Nexus Mods: https://www.nexusmods.com/warcraft2/mods/11
+- The installer (`Warcraft_II_Remastered_Spolszczenie_v1.0.exe` in a ZIP) is also attached to the GitHub release **v1.0**.
+- Full version (about 297 MB): text and fonts, map descriptions, Polish campaign graphics and intro movies with Polish subtitles. The size comes from the remaster's high-resolution PNG graphics (about 182 MB) and 4K intro movies (about 112 MB).
+- A separate **Lite** archive (about 0.5 MB, Nexus Mods only) contains text and fonts only, without the graphics, subtitled movies, map descriptions and installer.
+
 ## How to build the executable
 1. Download and install [Inno Setup 7.1.1](https://jrsoftware.org) (or newer).
 2. Next to `InstalatorSpolszczenieWarcraftIIRemaster.iss` create a folder named `pliki` and extract the **manual package** of the mod into it, so that it contains `pliki\Data\...` and `pliki\Maps\...` (the `.txt` readme files are not needed).
@@ -33,6 +39,12 @@ Skrypt źródłowy automatycznego instalatora polskiej wersji językowej (`Spols
 3. Tworzy kopie zapasowe `.bak` podmienianych oryginalnych plików (teksty, czcionki, opisy map, ekrany aktów, banery i logotypy kampanii, tło menu głównego, filmy intro, napisy końcowe).
 4. Kopiuje polskie pliki do folderów `Data` i `Maps`.
 5. Tworzy w głównym katalogu gry skrót deinstalatora (`Usunięcie spolszczenia`) oraz wpis w „Dodaj lub usuń programy”. Deinstalacja przywraca oryginalne pliki z kopii `.bak`.
+
+## Pobieranie
+- Nexus Mods: https://www.nexusmods.com/warcraft2/mods/11
+- Instalator (`Warcraft_II_Remastered_Spolszczenie_v1.0.exe` w archiwum ZIP) jest też dołączony do wydania **v1.0** na GitHubie.
+- Wersja pełna (ok. 297 MB): teksty i czcionki, opisy map, polskie grafiki kampanii oraz filmy intro z polskimi napisami. Rozmiar wynika z grafik PNG w wysokiej rozdzielczości (ok. 182 MB) i filmów intro w 4K (ok. 112 MB).
+- Osobna wersja **Lite** (ok. 0,5 MB, tylko na Nexus Mods) zawiera wyłącznie teksty i czcionki, bez grafik, filmów z napisami, opisów map i instalatora.
 
 ## Jak skompilować plik wykonywalny (.exe)
 1. Pobierz i zainstaluj program [Inno Setup 7.1.1](https://jrsoftware.org) (lub nowszy).
