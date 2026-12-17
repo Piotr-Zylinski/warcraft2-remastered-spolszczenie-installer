@@ -1,15 +1,17 @@
 ﻿; ============================================================
-; Warcraft II: Remastered - Spolszczenie v1.0 (autor: Piopal1)
+; Warcraft II: Remastered - Spolszczenie v1.1 (autor: Piopal1)
 ; Inno Setup 7.1.1. Skrypt wygenerowany z manifestu plikow.
 ; Pliki zrodlowe: folder "pliki" obok skryptu (zawartosc paczki manualnej:
-;   pliki\Data\... oraz pliki\Maps\...).
+;   pliki\Data\... oraz pliki\Maps\...) oraz folder "pliki_1.0.0.2157"
+;   z wariantem plikow Data\Strings\enUS.json i credits.json dla starszej wersji gry.
 ; Kazdy plik gry jest podmieniany TYLKO, gdy jego SHA-256 odpowiada
-; oryginalowi z wersji gry 1.0.0.2157 (albo wersji PL przy ponownej instalacji).
+; oryginalowi z obslugiwanej wersji gry (1.0.2.3117 lub 1.0.0.2157) albo wersji PL przy ponownej instalacji.
+; Od wersji gry 1.0.2.3117 pliki gry leza w podfolderze x86 - instalator przechodzi tam sam.
 ; Pliki z innej wersji gry sa pomijane - instalator nie nadpisze nowszych danych.
 ; ============================================================
-#define AppVer  "1.0"
+#define AppVer  "1.1"
 #define GameExe "Warcraft II.exe"
-#define OutName "Warcraft_II_Remastered_Spolszczenie_v1.0"
+#define OutName "Warcraft_II_Remastered_Spolszczenie_v1.1"
 
 [Setup]
 AppId={{B7E2A5C1-4F3D-4E8A-9C21-57D0C2F1A0B2}
@@ -208,8 +210,10 @@ Source: "pliki\Data\Movies\xintro.webm"; DestDir: "{app}\Data\Movies"; Flags: ig
 Source: "pliki\Data\Rez\acts.tbl"; DestDir: "{app}\Data\Rez"; Flags: ignoreversion; Check: MoznaPodmienic('Data\Rez\acts.tbl', 'bb996b08203f9b3e6dd34dbf5ff4187184c2b3bbac4b000e18975a73bd91725f', '0d31ca6a723138376f68d2304179d2e7df052574085ebd44cd229a0ed82deeae'); BeforeInstall: KopiaOryginalu('Data\Rez\acts.tbl', 'bb996b08203f9b3e6dd34dbf5ff4187184c2b3bbac4b000e18975a73bd91725f')
 Source: "pliki\Data\Rez\help_txt.tbl"; DestDir: "{app}\Data\Rez"; Flags: ignoreversion; Check: MoznaPodmienic('Data\Rez\help_txt.tbl', 'afde8cbf581492c8f855f09c8de6fe6389d3d7e99beabd7f0e2a87a3514fb273', 'ed93d443074bee49ea494121b26e2b0f5972ae352dc6c67d19edcc37c636149f'); BeforeInstall: KopiaOryginalu('Data\Rez\help_txt.tbl', 'afde8cbf581492c8f855f09c8de6fe6389d3d7e99beabd7f0e2a87a3514fb273')
 Source: "pliki\Data\Rez\help_txt_Mac.tbl"; DestDir: "{app}\Data\Rez"; Flags: ignoreversion; Check: MoznaPodmienic('Data\Rez\help_txt_Mac.tbl', 'cf2dee3f2bf02bfdaa4b11bcdfdb60cb72d8a799b80ca546632d2c10a3028b7b', 'ed93d443074bee49ea494121b26e2b0f5972ae352dc6c67d19edcc37c636149f'); BeforeInstall: KopiaOryginalu('Data\Rez\help_txt_Mac.tbl', 'cf2dee3f2bf02bfdaa4b11bcdfdb60cb72d8a799b80ca546632d2c10a3028b7b')
-Source: "pliki\Data\Strings\credits.json"; DestDir: "{app}\Data\Strings"; Flags: ignoreversion; Check: MoznaPodmienic('Data\Strings\credits.json', '712b61baa4aded42dcc8527ce80562ae9c5f9775cb3f9bd745aaa9fac54436c4', '7fc91c0e91676c12ede27c0d25cb3039f7abba9a1d541609636dd4c09385bb84'); BeforeInstall: KopiaOryginalu('Data\Strings\credits.json', '712b61baa4aded42dcc8527ce80562ae9c5f9775cb3f9bd745aaa9fac54436c4')
-Source: "pliki\Data\Strings\enUS.json"; DestDir: "{app}\Data\Strings"; Flags: ignoreversion; Check: MoznaPodmienic('Data\Strings\enUS.json', 'ed85f167d91e52e8e5a9fad08edb6cd2ab05a06fde6f902ff45394dd1b48a389', '469588b5d2e5cb23921f76adcc0483660b90f018b65ebf86c7a96a77a23b9757'); BeforeInstall: KopiaOryginalu('Data\Strings\enUS.json', 'ed85f167d91e52e8e5a9fad08edb6cd2ab05a06fde6f902ff45394dd1b48a389')
+Source: "pliki\Data\Strings\credits.json"; DestDir: "{app}\Data\Strings"; Flags: ignoreversion; Check: MoznaWariant('Data\Strings\credits.json', 'f723bd930f76954a408c086b52afc7dbe4a4a2151a77b3d1364bdbb0b40ac499', '2864272bd8354728aa5fc78dea3514ef4f0a5c811eab59678e65568270fb2a16', '712b61baa4aded42dcc8527ce80562ae9c5f9775cb3f9bd745aaa9fac54436c4', '7fc91c0e91676c12ede27c0d25cb3039f7abba9a1d541609636dd4c09385bb84'); BeforeInstall: KopiaOryginalu('Data\Strings\credits.json', 'f723bd930f76954a408c086b52afc7dbe4a4a2151a77b3d1364bdbb0b40ac499')
+Source: "pliki_1.0.0.2157\Data\Strings\credits.json"; DestDir: "{app}\Data\Strings"; Flags: ignoreversion; Check: MoznaWariant('Data\Strings\credits.json', '712b61baa4aded42dcc8527ce80562ae9c5f9775cb3f9bd745aaa9fac54436c4', '7fc91c0e91676c12ede27c0d25cb3039f7abba9a1d541609636dd4c09385bb84', 'f723bd930f76954a408c086b52afc7dbe4a4a2151a77b3d1364bdbb0b40ac499', '2864272bd8354728aa5fc78dea3514ef4f0a5c811eab59678e65568270fb2a16'); BeforeInstall: KopiaOryginalu('Data\Strings\credits.json', '712b61baa4aded42dcc8527ce80562ae9c5f9775cb3f9bd745aaa9fac54436c4')
+Source: "pliki\Data\Strings\enUS.json"; DestDir: "{app}\Data\Strings"; Flags: ignoreversion; Check: MoznaWariant('Data\Strings\enUS.json', '124995ef93c1fad0f451021734f700d00501a81541ceca9bd4e66fc5d78f5a82', 'feff191fa567d984ba5f598241705afec7807423a61499f589dc6b417bafb71e', 'ed85f167d91e52e8e5a9fad08edb6cd2ab05a06fde6f902ff45394dd1b48a389', '469588b5d2e5cb23921f76adcc0483660b90f018b65ebf86c7a96a77a23b9757'); BeforeInstall: KopiaOryginalu('Data\Strings\enUS.json', '124995ef93c1fad0f451021734f700d00501a81541ceca9bd4e66fc5d78f5a82')
+Source: "pliki_1.0.0.2157\Data\Strings\enUS.json"; DestDir: "{app}\Data\Strings"; Flags: ignoreversion; Check: MoznaWariant('Data\Strings\enUS.json', 'ed85f167d91e52e8e5a9fad08edb6cd2ab05a06fde6f902ff45394dd1b48a389', '469588b5d2e5cb23921f76adcc0483660b90f018b65ebf86c7a96a77a23b9757', '124995ef93c1fad0f451021734f700d00501a81541ceca9bd4e66fc5d78f5a82', 'feff191fa567d984ba5f598241705afec7807423a61499f589dc6b417bafb71e'); BeforeInstall: KopiaOryginalu('Data\Strings\enUS.json', 'ed85f167d91e52e8e5a9fad08edb6cd2ab05a06fde6f902ff45394dd1b48a389')
 Source: "pliki\Data\skins\Modern_Graphics.png"; DestDir: "{app}\Data\skins"; Flags: ignoreversion; Check: MoznaPodmienic('Data\skins\Modern_Graphics.png', '33236b962b2abc20d242d12a1d34a6186be9d4e12e0baa66d51428a54b83d53f', '3f425003de44b39b834b20c2f124afe6c987b4e5fdad06b4a2792f1439b02ebc'); BeforeInstall: KopiaOryginalu('Data\skins\Modern_Graphics.png', '33236b962b2abc20d242d12a1d34a6186be9d4e12e0baa66d51428a54b83d53f')
 Source: "pliki\Maps\All You Need BNE.pud"; DestDir: "{app}\Maps"; Flags: ignoreversion; Check: MoznaPodmienic('Maps\All You Need BNE.pud', '1d6423dd9bf9f5dfd8149fd08f2781e5672910da5419752b9a8fad218166d1da', '1bc0224d52efb2079ad216f4a1136f45556f1fb9ff4380b49462603992cc0972'); BeforeInstall: KopiaOryginalu('Maps\All You Need BNE.pud', '1d6423dd9bf9f5dfd8149fd08f2781e5672910da5419752b9a8fad218166d1da')
 Source: "pliki\Maps\Ant Trails BNE.pud"; DestDir: "{app}\Maps"; Flags: ignoreversion; Check: MoznaPodmienic('Maps\Ant Trails BNE.pud', '9761b11090af341e1515863dc930a4f651d19bd4376e8d4c2bbdc9775564cbbe', '8c5b2620fd3020c4933be5ac8d470239f198900f6824a8dc7f153c9afc3ae4ec'); BeforeInstall: KopiaOryginalu('Maps\Ant Trails BNE.pud', '9761b11090af341e1515863dc930a4f651d19bd4376e8d4c2bbdc9775564cbbe')
@@ -270,7 +274,20 @@ var
 
 function CheckGameExe(Dir: String): Boolean;
 begin
-  Result := FileExists(AddBackslash(Dir) + '{#GameExe}');
+  Result := (Dir <> '') and FileExists(AddBackslash(Dir) + '{#GameExe}');
+end;
+
+{ Zwraca folder z plikiem gry: podfolder x86 (wersja 1.0.2.3117 i nowsze) albo sam folder (starsze wersje). }
+function ResolveGameDir(Dir: String): String;
+begin
+  Result := '';
+  if Dir = '' then
+    Exit;
+  Dir := RemoveBackslashUnlessRoot(Dir);
+  if CheckGameExe(AddBackslash(Dir) + 'x86') then
+    Result := AddBackslash(Dir) + 'x86'
+  else if CheckGameExe(Dir) then
+    Result := Dir;
 end;
 
 function ScanDrivesForGame(): String;
@@ -297,8 +314,8 @@ begin
     if DirExists(RootPath) then
       for I := 0 to GetArrayLength(SubFolders) - 1 do
       begin
-        Candidate := RootPath + SubFolders[I];
-        if CheckGameExe(Candidate) then
+        Candidate := ResolveGameDir(RootPath + SubFolders[I]);
+        if Candidate <> '' then
         begin
           Result := Candidate;
           Exit;
@@ -309,7 +326,12 @@ end;
 
 function RegPath(Root: Integer; Key: String; var Path: String): Boolean;
 begin
-  Result := RegQueryStringValue(Root, Key, 'InstallLocation', Path) and CheckGameExe(Path);
+  Result := False;
+  if RegQueryStringValue(Root, Key, 'InstallLocation', Path) then
+  begin
+    Path := ResolveGameDir(Path);
+    Result := Path <> '';
+  end;
 end;
 
 function FindGameDir(Param: String): String;
@@ -325,7 +347,7 @@ begin
   begin
     Result := ScanDrivesForGame();
     if Result = '' then
-      Result := ExpandConstant('{commonpf32}\Warcraft II Remastered');
+      Result := ExpandConstant('{commonpf32}\Warcraft II Remastered\x86');
   end;
 end;
 
@@ -343,7 +365,7 @@ begin
       MsgBox('Znaleziono folder z grą:' + #13#10 + FoundPath, mbInformation, MB_OK);
     end
     else
-      MsgBox('Nie znaleziono pliku {#GameExe} w standardowych folderach. Wskaż katalog ręcznie przyciskiem Przeglądaj.', mbError, MB_OK);
+      MsgBox('Nie znaleziono gry Warcraft II: Remastered w standardowych folderach. Wskaż katalog gry ręcznie przyciskiem Przeglądaj.', mbError, MB_OK);
   finally
     ScanButton.Caption := 'Skanuj dyski';
     ScanButton.Enabled := True;
@@ -372,13 +394,14 @@ begin
   Result := True;
   if CurPageID = wpSelectDir then
   begin
-    SelectedDir := WizardForm.DirEdit.Text;
-    if not CheckGameExe(SelectedDir) then
+    SelectedDir := ResolveGameDir(WizardForm.DirEdit.Text);
+    if SelectedDir = '' then
     begin
-      MsgBox('W wybranym folderze nie znaleziono pliku {#GameExe}.' + #13#10 + 'Wskaż główny katalog gry Warcraft II: Remastered.', mbError, MB_OK);
+      MsgBox('W wybranym folderze (ani w jego podfolderze x86) nie znaleziono pliku {#GameExe}.' + #13#10 + 'Wskaż główny katalog gry Warcraft II: Remastered.', mbError, MB_OK);
       Result := False;
       Exit;
     end;
+    WizardForm.DirEdit.Text := SelectedDir;
     if FileExists(AddBackslash(SelectedDir) + 'Data\Strings\enUS.json.bak') then
     begin
       if MsgBox('Spolszczenie zostało już zainstalowane w tej lokalizacji.' + #13#10 + 'Czy chcesz zainstalować je ponownie?', mbConfirmation, MB_YESNO) = IDNO then
@@ -417,6 +440,26 @@ begin
     Pominiete.Add(Rel + '  (inna wersja pliku)');
 end;
 
+{ Plik wystepujacy w dwoch wersjach gry: wariant instaluje sie na swoj oryginal (lub swoja wersje PL).
+  Do pominietych trafia tylko wtedy, gdy plik nie pasuje do zadnego wariantu. }
+function MoznaWariant(Rel, ShaOryg, ShaPl, ShaOrygInny, ShaPlInny: String): Boolean;
+var
+  Cel, S: String;
+begin
+  Cel := ExpandConstant('{app}\') + Rel;
+  Result := False;
+  if not FileExists(Cel) then
+  begin
+    Pominiete.Add(Rel + '  (brak pliku)');
+    Exit;
+  end;
+  S := Sha(Cel);
+  if (S = ShaOryg) or (S = ShaPl) then
+    Result := True
+  else if (S <> ShaOrygInny) and (S <> ShaPlInny) then
+    Pominiete.Add(Rel + '  (inna wersja pliku)');
+end;
+
 procedure KopiaOryginalu(Rel, ShaOryg: String);
 var
   Cel: String;
@@ -431,7 +474,7 @@ begin
   if (CurStep = ssPostInstall) and (Pominiete.Count > 0) then
   begin
     Log('Pominiete pliki: ' + Pominiete.Text);
-    SuppressibleMsgBox('Twoja wersja gry różni się od wersji 1.0.0.2157, dla której przygotowano spolszczenie.' + #13#10 +
+    SuppressibleMsgBox('Twoja wersja gry różni się od wersji (1.0.2.3117 lub 1.0.0.2157), dla których przygotowano spolszczenie.' + #13#10 +
       'Aby nie nadpisać nowszych danych, pominięto ' + IntToStr(Pominiete.Count) + ' plik(ów):' + #13#10#13#10 + Pominiete.Text,
       mbInformation, MB_OK, IDOK);
   end;
