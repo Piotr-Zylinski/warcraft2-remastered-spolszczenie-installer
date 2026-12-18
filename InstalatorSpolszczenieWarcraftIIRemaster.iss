@@ -264,6 +264,9 @@ Source: "pliki\Maps\Widow's End BNE.pud"; DestDir: "{app}\Maps"; Flags: ignoreve
 Source: "pliki\Maps\Winding ways BNE.pud"; DestDir: "{app}\Maps"; Flags: ignoreversion; Check: MoznaPodmienic('Maps\Winding ways BNE.pud', 'e550207b7f2f60de896ea741295db6f3bd4b966e975991b75468ccc10c8a4561', '169f828ea726739262cb72b8d1bc8928df876320754fd7636a9b558f38e74d6e'); BeforeInstall: KopiaOryginalu('Maps\Winding ways BNE.pud', 'e550207b7f2f60de896ea741295db6f3bd4b966e975991b75468ccc10c8a4561')
 Source: "pliki\Maps\World Domination BNE.pud"; DestDir: "{app}\Maps"; Flags: ignoreversion; Check: MoznaPodmienic('Maps\World Domination BNE.pud', '68b5f866efcd74e01b04ce91d4d6d632316779153bea6915d78d03ecde220cc4', 'ab34b4235af0e54cedab34fb0a5e835e09cf185d9ece2a7142838eb6373161a7'); BeforeInstall: KopiaOryginalu('Maps\World Domination BNE.pud', '68b5f866efcd74e01b04ce91d4d6d632316779153bea6915d78d03ecde220cc4')
 
+[Tasks]
+Name: "skrot"; Description: "Utwórz / napraw skrót gry na pulpicie (uruchamianie przez Battle.net)"; Check: JestBattleNet
+
 [Icons]
 Name: "{app}\Usunięcie spolszczenia"; Filename: "{uninstallexe}"
 
@@ -469,8 +472,122 @@ begin
     CopyFile(Cel, Cel + '.bak', False);
 end;
 
+{ ---- Skrot gry na pulpicie (wersja z Battle.net) ----
+  Battle.net tworzy na pulpicie skrot uruchamiajacy plik gry bezposrednio, co konczy sie
+  bledem lub utrata polaczenia z Battle.net. Prawidlowy skrot uruchamia gre przez Battle.net. }
+const
+  SkrotNazwa = 'Warcraft II Remastered.lnk';
+  SkrotKod = 'W2R';
+  SkrotHint = 'Battle.net domyślnie tworzy na pulpicie błędny skrót. Grę i tak trzeba uruchamiać przez Battle.net. Ta opcja tworzy skrót, który uruchamia grę przez Battle.net, dzięki czemu możesz ją włączać z ikony na pulpicie bez utraty połączenia z Battle.net.';
+
+function BattleNetDir(): String;
+var
+  P: String;
+begin
+  Result := '';
+  if RegQueryStringValue(HKLM32, 'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Battle.net', 'InstallLocation', P) then
+  begin
+    P := RemoveBackslashUnlessRoot(P);
+    if (P <> '') and FileExists(AddBackslash(P) + 'Battle.net.exe') then
+      Result := P;
+  end;
+end;
+
+function GameRootDir(): String;
+var
+  A: String;
+begin
+  Result := '';
+  A := RemoveBackslashUnlessRoot(ExpandConstant('{app}'));
+  if FileExists(AddBackslash(A) + '.product.db') then
+    Result := A
+  else if FileExists(AddBackslash(ExtractFileDir(A)) + '.product.db') then
+    Result := ExtractFileDir(A);
+end;
+
+function JestBattleNet(): Boolean;
+begin
+  Result := (GameRootDir() <> '') and (BattleNetDir() <> '');
+end;
+
+function SkrotPoprawny(Sk: Variant): Boolean;
+var
+  T, A: String;
+begin
+  T := Lowercase(ExtractFileName(Sk.TargetPath));
+  A := Lowercase(Sk.Arguments);
+  Result := ((T = 'battle.net.exe') or (T = 'battle.net launcher.exe')) and (Pos('launch ' + Lowercase(SkrotKod), A) > 0);
+end;
+
+procedure UstawSkrot(Sk: Variant; BNet: String);
+begin
+  Sk.TargetPath := AddBackslash(BNet) + 'Battle.net.exe';
+  Sk.Arguments := '--exec="launch ' + SkrotKod + '"';
+  Sk.WorkingDirectory := BNet;
+  Sk.IconLocation := AddBackslash(ExpandConstant('{app}')) + 'Warcraft II.exe,0';
+  Sk.Save;
+end;
+
+procedure NaprawSkrot();
+var
+  Sh, Sk: Variant;
+  BNet, P: String;
+  Pulpity: TArrayOfString;
+  I: Integer;
+  Jest: Boolean;
+begin
+  BNet := BattleNetDir();
+  if BNet = '' then
+    Exit;
+  SetArrayLength(Pulpity, 2);
+  Pulpity[0] := ExpandConstant('{commondesktop}');
+  Pulpity[1] := ExpandConstant('{userdesktop}');
+  Jest := False;
+  try
+    Sh := CreateOleObject('WScript.Shell');
+    for I := 0 to 1 do
+    begin
+      if (I = 1) and (CompareText(Pulpity[0], Pulpity[1]) = 0) then
+        Break;
+      P := AddBackslash(Pulpity[I]) + SkrotNazwa;
+      if FileExists(P) then
+      begin
+        Jest := True;
+        Sk := Sh.CreateShortcut(P);
+        if SkrotPoprawny(Sk) then
+          Log('Skrot prawidlowy, bez zmian: ' + P)
+        else
+        begin
+          UstawSkrot(Sk, BNet);
+          Log('Skrot poprawiony: ' + P);
+        end;
+      end;
+    end;
+    if not Jest then
+    begin
+      P := AddBackslash(Pulpity[0]) + SkrotNazwa;
+      Sk := Sh.CreateShortcut(P);
+      UstawSkrot(Sk, BNet);
+      Log('Skrot utworzony: ' + P);
+    end;
+  except
+    Log('Nie udalo sie utworzyc/poprawic skrotu: ' + GetExceptionMessage);
+  end;
+end;
+
+procedure CurPageChanged(CurPageID: Integer);
+begin
+  if CurPageID = wpSelectTasks then
+  begin
+    WizardForm.TasksList.Hint := SkrotHint;
+    WizardForm.TasksList.ShowHint := True;
+  end;
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
+  if (CurStep = ssPostInstall) and WizardIsTaskSelected('skrot') then
+    NaprawSkrot();
   if (CurStep = ssPostInstall) and (Pominiete.Count > 0) then
   begin
     Log('Pominiete pliki: ' + Pominiete.Text);
